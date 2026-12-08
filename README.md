@@ -1,5 +1,8 @@
 # ephemeral
 
+[![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![site](https://img.shields.io/badge/site-ephemeral.money-blue)](https://ephemeral.money)
+
 Stealth payments for Ethereum, built on [ERC-5564](https://eips.ethereum.org/EIPS/eip-5564).
 
 Built in public. The first piece is a measurement: how often stealth payments on Ethereum can still be traced to their recipient. In 2023, Kovács & Seres, [*Anonymity Analysis of the Umbra Stealth Address Scheme on Ethereum*](https://arxiv.org/abs/2308.01703), linked 48.51% of withdrawn Umbra payments on Ethereum to their recipient. This scan reruns their heuristics on today's data, checks itself against their figure, and adds one heuristic of ours.
