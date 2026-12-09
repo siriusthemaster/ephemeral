@@ -15,7 +15,7 @@ Built in public. The first piece is a measurement: how often stealth payments on
 | H2 | Funds withdrawn back to the address that sent them | stealth address → identity |
 | H3 | Several stealth addresses withdrawn to the same address | stealth addresses → one owner |
 | H4 | Withdrawals sharing a rarely used `maxPriorityFeePerGas` | stealth addresses → one owner |
-| H5 | Gas for a token-only stealth address paid by a registrant or by the final recipient (ours) | stealth address → identity |
+| H5 | Gas for a stealth address with a token payment (also one paid ETH too) paid by a registrant or by the final recipient (ours) | stealth address → identity |
 
 Sources: the Umbra contract and its `StealthKeyRegistry`, the ERC-5564 `Announcer` singleton and the ERC-6538 registry. The summary reports the paper's metric for the chain as of mid-2023 (a self-check against 48.51%), for everything paid since, and per year. Definitions, choices and limits are in [research/METHODOLOGY.md](research/METHODOLOGY.md).
 

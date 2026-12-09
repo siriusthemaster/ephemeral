@@ -28,7 +28,7 @@ Each scope reports `paperPct` (the paper's metric) and `identityPct` (wider: H1 
 | Payment sender | `from` of the transaction that moved the payment | `eth_getTransactionByHash` |
 | Withdrawals | outgoing ETH, internal (mainnet), ERC-20, ERC-721, ERC-1155 transfers of every stealth address | `alchemy_getAssetTransfers` |
 | Signer, type, fee | `from`, `type`, `maxPriorityFeePerGas` of each withdrawal | `eth_getTransactionByHash` |
-| Gas funding (H5) | incoming ETH of token-only stealth addresses | `alchemy_getAssetTransfers` |
+| Gas funding (H5) | incoming ETH of stealth addresses with a token payment (also ones paid ETH too) | `alchemy_getAssetTransfers` |
 | Freshness | nonce of each stealth address just before its first payment | `eth_getTransactionCount` |
 | Contracts | stealth addresses, recipients and funders with code (EIP-7702 delegation told apart) | `eth_getCode` |
 | Cutoff block | first block on or after 2023-07-01, by binary search | `eth_getBlockByNumber` |
@@ -47,7 +47,7 @@ The scan ends at the `finalized` block, so a lagging transfer index cannot chang
 - **Paper metric:** H1 or H2 on the single withdrawal, over all withdrawn.
 - **H3, collector pattern:** single withdrawals with one recipient, grouped by recipient; groups of two or more are clusters. Contract recipients (routers, the Umbra contract) are excluded to avoid false clusters, also when a payment row names them (bug bounty, 21 and 25 Nov: a contract that existed at the payment had sent transactions before it and is not fresh, and one deployed after a stranger's spam payment to its predictable address looks the same as a counterfactual stealth smart account, so neither makes a router a stealth address of ours). An EIP-7702 delegated address is no contract here and counts as a recipient like any wallet. Whether a recipient had code at its first event is read at the first event a fake token cannot make: a token move the address did not sign, of a token outside the relay list, does not count there. A recipient or gas funder counts as a contract when it has code at the end block and already had it at its first event (the first withdrawal to it or funding from it): a wallet whose contract was deployed later, at an address it already used, is a user's wallet (bug bounty, 9 Nov).
 - **H4, unique priority fee:** fee-market withdrawals (type 2 or later) signed by the stealth address. A `maxPriorityFeePerGas` used by at most five such transactions is unique; stealth addresses sharing one are clustered. The paper excluded all token payments; here self-signed token withdrawals are included, relayed ones are not.
-- **H5, gas funding (ours):** a token-only stealth address that signed its own transaction needed ETH first. If ETH arrived between its first payment and its first signed transaction, from a registrant, or from an address the funds later went to, it is linked. ETH from the payer or from contracts does not count.
+- **H5, gas funding (ours):** a stealth address with a token payment (also one that was paid ETH too, since 29 Oct, F34) that signed its own transaction needed ETH first. If ETH arrived between its first payment and its first signed transaction, from a registrant, or from an address the funds later went to, it is linked. ETH from the payer or from contracts does not count; a payer's ETH is a payment, not a gas funding.
 - **Linked to an identity (wider):** H1 or H2 on any owned withdrawal, or H5. H3 and H4 shrink the anonymity set but name no one.
 
 ## Reproducibility
