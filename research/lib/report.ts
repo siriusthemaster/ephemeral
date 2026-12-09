@@ -58,7 +58,7 @@ export const METHOD_NOTES = [
   'identityPct is wider: H1 or H2 over any withdrawal, or H5.',
   'H3 ignores recipients that are contracts (routers, the Umbra contract) to avoid false clusters: code at the end block and already at the first withdrawal to it.',
   'H4 uses fee-market withdrawals the stealth address signed itself; the paper excluded all token payments, here self-signed token withdrawals are included.',
-  'H5 is ours: token-only stealth addresses that paid their own gas, where the ETH arrived between the first payment and their first own transaction, from a registrant or from an address the funds later went to. ETH from the payer or from contracts does not count.',
+  'H5 is ours: stealth addresses with a token payment (also one that was paid ETH too) that paid their own gas, where the ETH arrived between the first payment and their first own transaction, from a registrant or from an address the funds later went to. ETH from the payer or from contracts does not count; a payer\'s ETH is a payment, not a gas funding.',
 ];
 
 export function fingerprint(s: Omit<Summary, 'fingerprint' | 'generatedAt' | 'rpc'>): string {
